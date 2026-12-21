@@ -5,9 +5,6 @@ merge, stored as plain files that any music software can read and write.
 
 [Specification](SPEC.md) · [Schemas](schema) · [Conformance suite](conformance) · [For agents](#for-agents) · [Contributing](CONTRIBUTING.md)
 
-> **Draft 1.** Implemented in one studio, [Vibe](https://github.com/cristonj/Vibe-DAW).
-> Not reviewed or adopted by a standards body. See [Status](#status).
-
 ```mermaid
 gitGraph
   commit id: "Starting point" tag: "First mix"
@@ -18,9 +15,8 @@ gitGraph
   merge "Brighter hook" id: "Combined Brighter hook"
 ```
 
-Git tracks lines of text. MVC tracks what musicians edit: tracks, clips, notes,
-automation and lyrics. Each keeps a stable identity, so software can compare and
-combine two versions of a song even after its parts have moved.
+MVC gives tracks, clips and cues stable identities. If one person moves a clip
+and another changes its notes, a studio can follow both edits and combine them.
 
 ## Two formats
 

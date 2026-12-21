@@ -79,7 +79,8 @@ the demo store from scratch, including a merge and a recording.
 ## For agents
 
 Copy [skills/music-version-control](skills/music-version-control) into your
-agent's skills folder, such as `~/.claude/skills` or `~/.agents/skills`. It
+agent’s skills folder. Claude Code uses the `skills` folder inside `.claude`.
+Other agents can use the `skills` folder inside `.agents`. The skill
 teaches an agent to recognize a song history, answer questions about it and
 avoid damaging it.
 

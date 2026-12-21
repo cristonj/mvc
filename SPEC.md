@@ -22,6 +22,7 @@ standard. They are permanent and do not tie an implementation to Vibe.
 | Tag | A named pointer that stays where it is | tag |
 | HEAD | The version currently being edited | HEAD |
 | Combine | Record a checkpoint that has two parents | merge |
+| Request | A proposal to combine one version into another, with its discussion | pull request |
 
 Checkpoints form a directed acyclic graph. The **first parent** is the state
 that was edited. A second parent is the history that was combined into it. A
@@ -63,6 +64,7 @@ Song.vibe-versions/
   .lock                      empty, see section 7
   objects/ab/cdef….json.zst  checkpoints and parts of songs
   audio/12/3456….bin         recordings
+  mvc/                       optional, private to the mvc command
 ```
 
 A **hash** is the SHA-256 digest of a file's *content*, written as 64 lowercase
@@ -130,7 +132,11 @@ A checkpoint is an object with these members and no `kind`.
 | `time` | When it was recorded, as RFC 3339 in UTC ending in `Z`, with up to nine fractional digits |
 
 A `producer` author has string members `thread` and `model`, and MAY have
-`title` and `turn`. All four are opaque and may be empty.
+`title` and `turn`. Either kind MAY have a `name`, for histories that several
+people or assistants share. All are opaque and may be empty.
+
+The optional member `request` marks an event of a request. Section 7.1
+describes it.
 
 Clocks disagree. Readers MUST use `parents`, never `time`, to decide ancestry.
 They MAY use `time` to order unrelated checkpoints for display.
@@ -266,7 +272,15 @@ version and a tag SHOULD NOT share a name. `Main` is the conventional first
 version and SHOULD NOT be deleted or renamed.
 
 Every other member name that contains `/` is reserved. Its value is a checkpoint
-hash. Readers MUST NOT show it as a version, and writers MUST keep it.
+hash. Readers MUST NOT show it as a version, and writers MUST keep it unless
+they know what it means. These are in use:
+
+| Member name | Meaning |
+| --- | --- |
+| `request/N` | The latest event of request N, counted from 1. See section 7.1. |
+| `stash/N` | Changes put aside. The song is the checkpoint's `root`, and its first parent is the checkpoint they were made on. |
+| `remote/REMOTE/NAME` | Where a version was in another store when it was last read |
+| `undo/UNIX/NONCE/NAME` | A checkpoint that a version moved away from at that Unix time. Writers MAY remove it after 30 days. |
 
 **Adding a checkpoint.** Writers MUST:
 
@@ -280,6 +294,10 @@ hash. Readers MUST NOT show it as a version, and writers MUST keep it.
 An interrupted write then leaves unused files at worst, never a name that points
 to something missing. Existing objects and recordings MUST NOT be modified.
 
+A writer MAY do step 3 before step 1, so that others wait less. It MUST then
+confirm under the lock that the version still points to the checkpoint its work
+is based on, and that files it found instead of writing have not been collected.
+
 **Deleting.** To delete a version, move its hash to a `deleted/` name. It can be
 recovered for 30 days, after which writers MAY remove the name.
 
@@ -287,6 +305,37 @@ recovered for 30 days, after which writers MAY remove the name.
 while holding the lock. They MUST follow every member except `HEAD`, including
 deleted and reserved names, through all parents, and SHOULD keep unreachable
 files for 30 days.
+
+### 7.1 Requests
+
+A request asks to combine one version into another. Like a version it is a chain
+of checkpoints, so its discussion is copied, merged into backups and checked for
+damage together with the music. `request/N` names the newest one.
+
+Each checkpoint in the chain records one event in its `request` member. The last
+parent is the **head**, the checkpoint under review at that time. The first
+parent is the previous event, which the first event does not have. `root` is the
+head's `root`, `author` and `time` belong to the event, and `summary` is a short
+description for software that does not know requests.
+
+| `event` | Other members |
+| --- | --- |
+| `opened` | `from` and `into`, the two version names, and `title` and `body` |
+| `edited` | Any of `title`, `body` and `into`, with their new values |
+| `commented` | `body`. Optional `key` and `label` name the part of the song it is about. |
+| `reviewed` | `verdict`, which is `approved` or `changes`, and `body` |
+| `closed`, `reopened` | None |
+| `merged` | `onto` and `result`, the target's checkpoints before and after |
+
+An open request follows its version: if `from` has a newer checkpoint than the
+head, that is what would be combined. A review counts for the head it was made
+on, and a reviewer's latest review of that head replaces their earlier ones.
+Readers MUST ignore events they do not know. Text is Markdown, and all of it is
+untrusted.
+
+A `key` is a path made of member names and IDs, such as
+`/tracks/0000000000000001/clips/0000000000000012`. In it, `~1` stands for `/` and
+`~0` for `~`.
 
 ## 8. Log
 
@@ -390,13 +439,13 @@ anything the musician would miss.
 | File | Test |
 | --- | --- |
 | `canonical.json` | Parse `input`, encode it, and compare the text with `canonical`. |
+| `songs.json` | Import the `.vibe` song in `file` and compare the hash of its project object with `root`. This tests Vibe's file format, which is outside this specification, so it is only for software that opens `.vibe` files. |
 | `logs.json` | Accept `log` if and only if `valid` is true. |
 | `demo.vibe-versions` | Read the store and restore each checkpoint. |
 | `demo.log.json` | Derive a log from the demo store and compare it as JSON, ignoring the order of `checkpoints`. |
 
-Store writers should also run `mvc check` on their own output.
-`python mvc.py test` runs the whole suite against the checker, including a set of
-damaged stores.
+Store writers should also run `mvc check` on their own output. `cargo test` runs
+the whole suite against the `mvc` command, including a set of damaged stores.
 
 The demo store has two versions, a tag, a deleted version, a reserved name, a
 combine, a recording, notes with a stored order, automation, lyrics and a vendor
@@ -407,7 +456,7 @@ member.
 | Implementation | Roles |
 | --- | --- |
 | [Vibe](https://github.com/cristonj/Vibe-DAW) | Store reader and writer, log writer |
-| [mvc.py](mvc.py) | Log reader and writer, store reader |
+| [mvc](src), the command and library in this repository | Every role |
 
 Vibe drops vendor members when it records a new checkpoint, and refuses songs
 beyond its own size limits. Its merge rules are in its [version notes](https://github.com/cristonj/Vibe-DAW/blob/main/docs/versions.md).

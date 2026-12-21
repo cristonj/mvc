@@ -1,9 +1,11 @@
 # Music Version Control
 
-MVC is an open standard for the history of a song: every checkpoint, version and
-merge, stored as plain files that any music software can read and write.
+MVC is version control for songs: an open standard for the history of a song,
+and `mvc`, a fast command for working with it. It understands tracks, clips and
+notes, so two people or two agents can change the same song and combine the
+result.
 
-[Specification](SPEC.md) · [Schemas](schema) · [Conformance suite](conformance) · [For agents](#for-agents) · [Contributing](CONTRIBUTING.md)
+[Commands](#commands) · [Work in parallel](#work-in-parallel) · [For agents](#for-agents) · [Specification](SPEC.md) · [Conformance suite](conformance) · [Contributing](CONTRIBUTING.md)
 
 ```mermaid
 gitGraph
@@ -15,10 +17,197 @@ gitGraph
   merge "Brighter hook" id: "Combined Brighter hook"
 ```
 
-MVC gives tracks, clips and cues stable identities. If one person moves a clip
-and another changes its notes, a studio can follow both edits and combine them.
+Git sees a song as one long line of text, so any two edits conflict. MVC gives
+tracks, clips and cues stable identities. If one person moves a clip and another
+changes its notes, both edits survive. If both change the same note, you get a
+question about that note.
 
-## Two formats
+## Install
+
+You need [Rust](https://rustup.rs) 1.89 or later. Run this in a checkout of this
+repository.
+
+```sh
+cargo install --locked --path .
+```
+
+`mvc` is one program and works offline, on the `.vibe` songs that
+[Vibe](https://github.com/cristonj/Vibe-DAW) saves. The two share one history.
+Only `mvc git` needs more: Git, and the GitHub CLI for GitHub.
+
+## Quick start
+
+Copy the demo song and change it. For a song of your own, begin with
+`mvc init Song.vibe`.
+
+```console
+$ mvc clone conformance/demo.vibe-versions Tinsel.vibe
+
+$ mvc switch -c "Slower hook"
+Now on Slower hook
+
+$ mvc set bpm 88
+~ tempo  104 to 88
+
+$ mvc add note "Velvet keys/Hook" "A5 5 0.5 0.6"
++ Velvet keys / Hook / A5 at beat 5  0.5 beats, velocity 0.6
+
+$ mvc commit -m "Slowed the hook down"
+[Slower hook 113991f3] Slowed the hook down
+```
+
+Meanwhile, `Main` moves on. Tempo now differs on both sides, so the merge asks
+about it. The new note is already in.
+
+```console
+$ mvc switch Main
+$ mvc set bpm 112
+$ mvc commit -m "Faster"
+$ mvc merge "Slower hook"
+1 conflict with Slower hook
+! tempo  changed on both sides
+    ours:   112
+    theirs: 88
+
+$ mvc resolve bpm --value 100
+$ mvc continue
+[Main b0a17536] Combined Slower hook
+
+$ mvc log --graph -n 4
+*  b0a17536  2026-12-21 22:55  musician  Combined Slower hook  (Main)
+|\
+* |  1a13f39b  2026-12-21 22:55  musician  Faster
+| *  113991f3  2026-12-21 22:55  musician  Slowed the hook down  (Slower hook)
+|/
+*  00fb92ba  2026-12-21 20:12  musician  Removed Tape
+```
+
+`mvc undo` takes back the last change, whichever command made it.
+
+## Commands
+
+A **version** is what Git calls a branch, and a **checkpoint** is a commit. Name a
+checkpoint by version, tag, hash or `HEAD`, and count back with `~`, as in
+`HEAD~2`. Name part of a song by track, clip and value, as in
+`"Velvet keys/Hook/notes"`.
+
+| To | Use |
+| --- | --- |
+| Start or copy a history | `init`, `clone` |
+| Record changes, or only some of them | `status`, `diff`, `commit`, `commit --only "Bass"`, `commit --amend` |
+| Look back | `log`, `show`, `blame`, `outline`, `journal` |
+| Try something else | `switch`, `branch`, `tag`, `stash` |
+| Combine | `merge`, `merge --only "Drums"`, `cherry-pick`, `rebase` |
+| Settle conflicts | `conflicts`, `resolve`, `continue`, `abort` |
+| Go back | `undo`, `redo`, `restore`, `revert`, `reset`, `branch --recover` |
+| Find what broke the mix | `bisect` |
+| Work side by side | `work`, `update`, `pr` |
+| Share | `remote`, `fetch`, `pull`, `push`, `bundle` |
+| Back up to Git and GitHub | `git` |
+| Edit a song without a studio | `get`, `set`, `add`, `rm`, `mv`, `export` |
+| Look after a history | `check`, `gc`, `config` |
+| Write scripts | `--json`, `batch`, `completions` |
+
+`mvc help COMMAND` explains each one. These differ from Git:
+
+- **Nothing you recorded is lost by accident.** Deleted versions, replaced
+  checkpoints and discarded edits can be recovered for 30 days.
+- **There is no staging area.** `commit --only` records part of a song.
+- **A conflict is a musical question.** Answer with either side, the original, a
+  new value, or `--both`, which keeps the other clip muted on an alternates track.
+  The song stays playable while you decide.
+
+## Work in parallel
+
+`mvc work add` gives each person or agent their own file and version, on one
+shared history. Requests collect comments and reviews before anything is
+combined.
+
+```sh
+mvc work add bass                                   # writes Song.bass.vibe
+mvc -S Song.bass.vibe add track Bass --sound bass
+mvc -S Song.bass.vibe commit -m "Added a bass track"
+mvc -S Song.bass.vibe pr create --title "Bass"
+
+mvc pr show 1
+mvc pr review 1 --approve
+mvc pr merge 1
+```
+
+Any number of processes can use a history at once. Each change to it happens
+completely or not at all, and a command that lost a race says so instead of
+overwriting. The [tests](tests/parallel.rs) have eight agents edit, commit and
+merge at the same moment.
+
+Requests are part of the history, so they need no server. To review on GitHub
+instead, see `mvc git --help`.
+
+## Speed
+
+Both programs with their default settings, each command as its own process, on a
+song with 24 MIDI tracks and four recordings (11.4 MB) after 30 edits:
+
+| Task | mvc | Git |
+| --- | ---: | ---: |
+| First checkpoint | 811 ms | **590 ms** |
+| Status after an edit | 69 ms | **44 ms** |
+| Commit an edit | **99 ms** | 620 ms |
+| Status without changes | **20 ms** | 51 ms |
+| List the history | **33 ms** | 56 ms |
+| List what each checkpoint changed | **69 ms** | 4999 ms |
+| Show an old change | **38 ms** | 121 ms |
+| Switch versions | **124 ms** | 167 ms |
+| Merge separate changes | **150 ms** | conflict |
+| Size of the history | **8.3 MB** | 281.1 MB, or 32.5 MB after `git gc` |
+
+Git is ahead in two rows. `mvc` stores each part of a song as its own file and
+flushes it to the disk before naming it, so the first checkpoint writes hundreds
+of files. And after an edit, `mvc status` reads the music to tell you what
+changed, where Git says only that the file did.
+
+Measured on Windows 11 with a Core i5-8600K, an SSD and Git 2.47. Run
+`cargo run --release --example bench Song.vibe` after `cargo build --release` to
+try a song of yours.
+
+## For agents
+
+Copy [skills/music-version-control](skills/music-version-control) into your
+agent’s skills folder. Claude Code uses the `skills` folder inside `.claude`.
+Other agents can use the `skills` folder inside `.agents`. The skill
+teaches an agent to recognize a song history, work on it in parallel with others
+and avoid damaging it.
+
+Every command takes `--json` and prints one JSON value. Exit codes tell what to do
+next:
+
+| Code | Meaning |
+| ---: | --- |
+| 0 | Done |
+| 1 | Failed. `error.kind` and `error.message` say why. |
+| 2 | The command was typed wrong |
+| 3 | A merge needs decisions, listed in `conflicts` |
+| 4 | Someone else was first. Run `mvc update` if asked, then try again. |
+
+`--agent`, `--model` and `--thread`, or `MVC_AGENT`, `MVC_MODEL` and `MVC_THREAD`,
+record who did the work. An agent working on this repository starts with
+[AGENTS.md](AGENTS.md).
+
+## Use it from Rust
+
+The command is a thin layer over the `mvc` library.
+
+```rust
+let song = mvc::Workspace::find(Some("Song.vibe"))?;
+let tip = song.tip()?.expect("a checkpoint");
+for change in mvc::diff::diff(&song.store, None, &song.store.root(&tip)?)? {
+    println!("{} {}", change.label, change.detail());
+}
+```
+
+## Implement it
+
+MVC defines two formats. Start with the log unless you need to open the music
+itself.
 
 | | Log | Store |
 | --- | --- | --- |
@@ -27,84 +216,16 @@ and another changes its notes, a studio can follow both edits and combine them.
 | **Use it to** | Show, search or report on a history | Restore, compare, branch and combine |
 | **What you need** | A JSON parser | JSON, SHA-256 and Zstandard |
 
-Start with the log unless you need to open the music itself.
-
-## Quick start
-
-Python 3.10 or later. Run these in a checkout of this repository.
-
-```console
-$ pip install .
-
-$ mvc check conformance/demo.vibe-versions
-valid store: 6 checkpoints, 2 versions, 1 tag, 20 objects, 1 recording
-
-$ mvc history conformance/demo.vibe-versions
-00fb92ba  2026-12-21 20:12  musician  Removed Tape  (Main)
-a5641730  2026-12-21 20:09  musician  Combined Brighter hook
-6bfbeaf8  2026-12-21 20:07  musician  Raised the tempo to 104
-e749e187  2026-12-21 20:05  producer  Added a melody  (Brighter hook)
-c55e5b16  2026-12-21 20:00  musician  Starting point  (tag: First mix)
-```
-
-| Command | Result |
-| --- | --- |
-| `mvc check PATH` | Validates a store or a log |
-| `mvc history PATH` | Lists checkpoints, newest first |
-| `mvc show STORE [NAME]` | Prints one checkpoint and its whole song as JSON. NAME is a version, tag or hash. |
-| `mvc log STORE` | Derives the log of a store |
-
-None of these commands change a store.
-
-To read a log in your own software, index the checkpoints and follow the first
-parent. This reads `mvc log conformance/demo.vibe-versions > history.json` and
-prints the current version, newest first.
-
-```python
-import json
-
-log = json.load(open("history.json", encoding="utf-8"))
-nodes = {node["id"]: node for node in log["checkpoints"]}
-tip = log["branches"].get(log["current"])
-while tip:
-    node = nodes[tip]
-    changed = [f"{t['op']} {t['id']}" for t in node["tracks"]]
-    print(node["time"], node["author"], *node["song_keys"], *changed)
-    tip = next(iter(node["parents"]), None)
-```
-
-[examples/write_store.py](examples/write_store.py) goes the other way and writes
-the demo store from scratch, including a merge and a recording.
-
-## For agents
-
-Copy [skills/music-version-control](skills/music-version-control) into your
-agent’s skills folder. Claude Code uses the `skills` folder inside `.claude`.
-Other agents can use the `skills` folder inside `.agents`. The skill
-teaches an agent to recognize a song history, answer questions about it and
-avoid damaging it.
-
-From Python, `import mvc` gives the same functions as the command line:
-
-```python
-import mvc
-
-store = mvc.Store("conformance/demo.vibe-versions")
-store.check()                          # raises mvc.Invalid if anything is wrong
-song = store.show("Brighter hook")["song"]
-print(song["bpm"], [track["name"] for track in song["tracks"]])
-```
-
-An agent working on this repository starts with [AGENTS.md](AGENTS.md).
-
-## Implement it
-
 1. Pick a role from [section 2](SPEC.md#2-conformance): log reader, log writer,
    store reader or store writer.
 2. Run your code against the [conformance suite](conformance). The cases are JSON
    files, so they work in any language.
 3. If you write files, run `mvc check` on your output.
 4. Open an issue to be added to the [list of implementations](SPEC.md#12-implementations).
+
+`mvc log --portable` writes a log. [examples/write_store.rs](examples/write_store.rs)
+writes the demo store from scratch, with a merge and a recording, in about 170
+lines that use nothing from this library.
 
 ## Status
 
@@ -114,6 +235,10 @@ still be clarified.
 
 Version 1.0 needs a second independent implementation that passes the suite, and
 no open questions about reading or writing the formats.
+
+`mvc` 0.1 is new. Options and JSON members may still change before 1.0. Save the
+song in your studio before running a command that changes its file, and reopen it
+afterwards, because a studio does not notice changes from outside.
 
 ## License
 

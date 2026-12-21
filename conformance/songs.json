@@ -1,0 +1,12 @@
+[
+  {
+    "name": "every member of the format",
+    "file": "songs/everything.vibe",
+    "root": "3b4efdf1b407eca3fc89472a628fa86b06e181915e26be3d4fde2d4dc0e71535"
+  },
+  {
+    "name": "optional members, IDs and decimal points left out",
+    "file": "songs/sparse.vibe",
+    "root": "0d28c9e427f85c6594bc29255ea9f1c5f6e653d672a15f04e2358dc7fff09507"
+  }
+]

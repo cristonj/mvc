@@ -48,10 +48,27 @@
             "thread": { "type": "string" },
             "model": { "type": "string" },
             "title": { "type": "string" },
-            "turn": { "type": "string" }
+            "turn": { "type": "string" },
+            "name": { "type": "string" }
           },
           "if": { "properties": { "kind": { "const": "producer" } } },
           "then": { "required": ["thread", "model"] }
+        },
+        "request": {
+          "type": "object",
+          "required": ["event"],
+          "properties": {
+            "event": { "type": "string" },
+            "from": { "type": "string" },
+            "into": { "type": "string" },
+            "title": { "type": "string" },
+            "body": { "type": "string" },
+            "key": { "type": "string" },
+            "label": { "type": "string" },
+            "verdict": { "enum": ["approved", "changes"] },
+            "onto": { "$ref": "#/$defs/hash" },
+            "result": { "$ref": "#/$defs/hash" }
+          }
         }
       }
     },

@@ -1,0 +1,115 @@
+{
+  "format": "vibe-version-log",
+  "version": 1,
+  "current": "Main",
+  "branches": {
+    "Brighter hook": "e749e187e56d2e53030ef63f83f6f9b5a6e2b56aaa1638c67e2533a7b4824334",
+    "Main": "00fb92ba5beb2800c536d957d12271fb81c4af63eca7c09b4feae7e547407059"
+  },
+  "tags": {
+    "First mix": "c55e5b16770871c7264cf1f830f64aeca004389fa6a42d037b1eaa4047992df0"
+  },
+  "checkpoints": [
+    {
+      "id": "00fb92ba5beb2800c536d957d12271fb81c4af63eca7c09b4feae7e547407059",
+      "parents": [
+        "a5641730260694badc3113cb6769f9534785e4ae098b8ab0845f19145904855d"
+      ],
+      "time": "2026-12-21T20:12:00Z",
+      "author": "musician",
+      "song_keys": [
+        "tracks",
+        "x-example-mood"
+      ],
+      "tracks": [
+        {
+          "id": "0000000000000002",
+          "op": "removed",
+          "keys": []
+        }
+      ]
+    },
+    {
+      "id": "a5641730260694badc3113cb6769f9534785e4ae098b8ab0845f19145904855d",
+      "parents": [
+        "6bfbeaf8b4b8c6f0639fbe29889c72e804f6556d4b251f5aaf6d9e77adee74d0",
+        "e749e187e56d2e53030ef63f83f6f9b5a6e2b56aaa1638c67e2533a7b4824334"
+      ],
+      "time": "2026-12-21T20:09:00Z",
+      "author": "musician",
+      "song_keys": [],
+      "tracks": [
+        {
+          "id": "0000000000000001",
+          "op": "modified",
+          "keys": [
+            "clips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6bfbeaf8b4b8c6f0639fbe29889c72e804f6556d4b251f5aaf6d9e77adee74d0",
+      "parents": [
+        "c55e5b16770871c7264cf1f830f64aeca004389fa6a42d037b1eaa4047992df0"
+      ],
+      "time": "2026-12-21T20:07:00Z",
+      "author": "musician",
+      "song_keys": [
+        "bpm"
+      ],
+      "tracks": []
+    },
+    {
+      "id": "e749e187e56d2e53030ef63f83f6f9b5a6e2b56aaa1638c67e2533a7b4824334",
+      "parents": [
+        "c55e5b16770871c7264cf1f830f64aeca004389fa6a42d037b1eaa4047992df0"
+      ],
+      "time": "2026-12-21T20:05:00Z",
+      "author": "producer",
+      "song_keys": [],
+      "tracks": [
+        {
+          "id": "0000000000000001",
+          "op": "modified",
+          "keys": [
+            "clips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c55e5b16770871c7264cf1f830f64aeca004389fa6a42d037b1eaa4047992df0",
+      "parents": [],
+      "time": "2026-12-21T20:00:00Z",
+      "author": "musician",
+      "song_keys": [
+        "bpm",
+        "cues",
+        "key",
+        "kind",
+        "loop_end",
+        "loop_start",
+        "master_db",
+        "meter",
+        "name",
+        "repeat",
+        "samples",
+        "swing",
+        "tracks"
+      ],
+      "tracks": [
+        {
+          "id": "0000000000000001",
+          "op": "added",
+          "keys": []
+        },
+        {
+          "id": "0000000000000002",
+          "op": "added",
+          "keys": []
+        }
+      ]
+    }
+  ]
+}

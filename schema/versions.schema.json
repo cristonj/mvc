@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "versions.json in an MVC store, version 1",
+  "description": "See section 7 of SPEC.md. HEAD must also name a version in the same file.",
+  "type": "object",
+  "required": ["HEAD"],
+  "properties": { "HEAD": { "$ref": "#/$defs/name" } },
+  "propertyNames": {
+    "anyOf": [
+      { "const": "HEAD" },
+      { "$ref": "#/$defs/name" },
+      { "type": "string", "pattern": "/" }
+    ]
+  },
+  "additionalProperties": { "$ref": "objects.schema.json#/$defs/hash" },
+  "$defs": {
+    "name": {
+      "description": "At most 128 bytes of UTF-8, which a schema can only approximate as characters.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "not": { "const": "HEAD" },
+      "pattern": "^(?!\\s)[^/~\\u0000-\\u001f\\u007f-\\u009f]+(?<!\\s)$"
+    }
+  }
+}

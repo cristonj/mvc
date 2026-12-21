@@ -1,0 +1,660 @@
+[
+  {
+    "name": "empty history",
+    "valid": true,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {},
+      "tags": {},
+      "checkpoints": []
+    }
+  },
+  {
+    "name": "one checkpoint",
+    "valid": true,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [
+            "bpm",
+            "kind"
+          ],
+          "tracks": [
+            {
+              "id": "0000000000000001",
+              "op": "added",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "combined versions",
+    "valid": true,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "Brighter hook": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "tags": {
+        "First mix": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "time": "2026-12-21T20:01:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "time": "2026-12-21T20:02:00Z",
+          "author": "producer",
+          "song_keys": [],
+          "tracks": [
+            {
+              "id": "0000000000000001",
+              "op": "modified",
+              "keys": [
+                "clips"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "parents": [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          ],
+          "time": "2026-12-21T20:03:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "a parent with a later clock",
+    "valid": true,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:30:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "time": "2026-12-21T20:02:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown members and keys",
+    "valid": true,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [
+            "future_field"
+          ],
+          "tracks": [],
+          "x-example-rating": 5
+        }
+      ],
+      "x-example-app": "Studio"
+    }
+  },
+  {
+    "name": "nanosecond time",
+    "valid": true,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:58:39.326875201Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "another format",
+    "valid": false,
+    "log": {
+      "format": "other-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "a newer version",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 2,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "version as text",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": "1",
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "no current version",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "current is not a branch",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Gone",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "branch name with a slash",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "tag/x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "branch to a missing checkpoint",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "repeated checkpoint",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing parent",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "cycle",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [
+            "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "unreachable checkpoint",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "uppercase ID",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "local time",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T15:58:39-05:00",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown author",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "robot",
+          "song_keys": [],
+          "tracks": []
+        }
+      ]
+    }
+  },
+  {
+    "name": "repeated track",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": [
+            {
+              "id": "0000000000000001",
+              "op": "added",
+              "keys": []
+            },
+            {
+              "id": "0000000000000001",
+              "op": "added",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "removed track with keys",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": [
+            {
+              "id": "0000000000000001",
+              "op": "removed",
+              "keys": [
+                "pan"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "modified track without keys",
+    "valid": false,
+    "log": {
+      "format": "vibe-version-log",
+      "version": 1,
+      "current": "Main",
+      "branches": {
+        "Main": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "tags": {},
+      "checkpoints": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "parents": [],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": []
+        },
+        {
+          "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parents": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ],
+          "time": "2026-12-21T20:00:00Z",
+          "author": "musician",
+          "song_keys": [],
+          "tracks": [
+            {
+              "id": "0000000000000001",
+              "op": "modified",
+              "keys": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

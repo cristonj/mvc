@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MVC log, version 1",
+  "description": "See section 8 of SPEC.md. Graph rules such as missing parents and cycles need a separate check.",
+  "type": "object",
+  "required": ["format", "version", "current", "branches", "tags", "checkpoints"],
+  "properties": {
+    "format": { "const": "vibe-version-log" },
+    "version": { "const": 1 },
+    "current": { "$ref": "versions.schema.json#/$defs/name" },
+    "branches": { "$ref": "#/$defs/names" },
+    "tags": { "$ref": "#/$defs/names" },
+    "checkpoints": { "type": "array", "items": { "$ref": "#/$defs/checkpoint" } }
+  },
+  "$defs": {
+    "names": {
+      "type": "object",
+      "propertyNames": { "$ref": "versions.schema.json#/$defs/name" },
+      "additionalProperties": { "$ref": "objects.schema.json#/$defs/hash" }
+    },
+    "keys": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "checkpoint": {
+      "type": "object",
+      "required": ["id", "parents", "time", "author", "song_keys", "tracks"],
+      "properties": {
+        "id": { "$ref": "objects.schema.json#/$defs/hash" },
+        "parents": { "$ref": "objects.schema.json#/$defs/hashes" },
+        "time": { "$ref": "objects.schema.json#/$defs/time" },
+        "author": { "enum": ["musician", "producer"] },
+        "song_keys": { "$ref": "#/$defs/keys" },
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/track" } }
+      }
+    },
+    "track": {
+      "type": "object",
+      "required": ["id", "op", "keys"],
+      "properties": {
+        "id": { "$ref": "objects.schema.json#/$defs/id" },
+        "op": { "enum": ["added", "removed", "modified"] },
+        "keys": { "$ref": "#/$defs/keys" }
+      },
+      "if": { "properties": { "op": { "const": "modified" } } },
+      "then": { "properties": { "keys": { "minItems": 1 } } },
+      "else": { "properties": { "keys": { "maxItems": 0 } } }
+    }
+  }
+}

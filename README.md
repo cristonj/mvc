@@ -1,5 +1,8 @@
 # Music Version Control
 
+[![Test](https://github.com/cristonj/mvc/actions/workflows/test.yml/badge.svg)](https://github.com/cristonj/mvc/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 MVC is version control for songs: an open standard for the history of a song,
 and `mvc`, a fast command for working with it. It understands tracks, clips and
 notes, so two people or two agents can change the same song and combine the
@@ -24,11 +27,10 @@ question about that note.
 
 ## Install
 
-You need [Rust](https://rustup.rs) 1.89 or later. Run this in a checkout of this
-repository.
+You need [Rust](https://rustup.rs) 1.89 or later.
 
 ```sh
-cargo install --locked --path .
+cargo install --locked --git https://github.com/cristonj/mvc
 ```
 
 `mvc` is one program and works offline, on the `.vibe` songs that
@@ -37,8 +39,8 @@ Only `mvc git` needs more: Git, and the GitHub CLI for GitHub.
 
 ## Quick start
 
-Copy the demo song and change it. For a song of your own, begin with
-`mvc init Song.vibe`.
+In a checkout of this repository, copy the demo song and change it. For a song of
+your own, begin with `mvc init Song.vibe`.
 
 ```console
 $ mvc clone conformance/demo.vibe-versions Tinsel.vibe
@@ -239,6 +241,9 @@ no open questions about reading or writing the formats.
 `mvc` 0.1 is new. Options and JSON members may still change before 1.0. Save the
 song in your studio before running a command that changes its file, and reopen it
 afterwards, because a studio does not notice changes from outside.
+
+See the [changelog](CHANGELOG.md) for what is new, and [report a security
+problem](SECURITY.md) in private.
 
 ## License
 

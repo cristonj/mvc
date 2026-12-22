@@ -1,0 +1,20 @@
+name: Question about the standard
+description: Unclear wording, a missing rule or a file that two programs read differently
+labels: [standard]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section of SPEC.md
+      placeholder: "4.2"
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: A small example file says more than a description.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposed wording

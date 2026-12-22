@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.89"
 description = "Version control for songs: checkpoints, versions, musical merges and review"
 license = "MIT"
+repository = "https://github.com/cristonj/mvc"
 readme = "README.md"
 keywords = ["music", "version-control", "daw", "midi", "merge"]
 categories = ["command-line-utilities", "multimedia::audio"]

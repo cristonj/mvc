@@ -1,0 +1,18 @@
+name: Bug report
+description: A command did something wrong
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version and operating system
+      placeholder: mvc 0.1.0 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened
+      description: The commands you ran, what you expected and what you got. For a wrong merge, attach a small bundle made with `mvc bundle create`. A bundle holds whole songs, so leave out private ones.
+    validations:
+      required: true

@@ -21,8 +21,8 @@ version means branch, and combine means merge.
 
 ## Set up
 
-If `mvc version` fails, install it from a checkout of the MVC repository with
-`cargo install --locked --path .`.
+If `mvc version` fails, install it with
+`cargo install --locked --git https://github.com/cristonj/mvc`.
 
 Say who you are, so that people can tell your work apart:
 

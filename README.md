@@ -1,12 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+  <img src="assets/logo.svg" width="160" alt="MVC">
+</picture>
+
 # Music Version Control
 
-[![Test](https://github.com/cristonj/mvc/actions/workflows/test.yml/badge.svg)](https://github.com/cristonj/mvc/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-MVC is version control for songs: an open standard for the history of a song,
-and `mvc`, a fast command for working with it. It understands tracks, clips and
-notes, so two people or two agents can change the same song and combine the
-result.
+MVC is a draft open standard for song history. The `mvc` command and Rust
+library let people and agents work on separate versions of a song and combine
+their changes to tracks, clips and notes.
 
 [Commands](#commands) · [Work in parallel](#work-in-parallel) · [For agents](#for-agents) · [Specification](SPEC.md) · [Conformance suite](conformance) · [Contributing](CONTRIBUTING.md)
 
@@ -122,16 +123,21 @@ checkpoint by version, tag, hash or `HEAD`, and count back with `~`, as in
 ## Work in parallel
 
 `mvc work add` gives each person or agent their own file and version, on one
-shared history. Requests collect comments and reviews before anything is
-combined.
+shared history. Keep a list of things to fix outside MVC for now. Once a
+change is ready, open a request to review it. This example starts with
+`Song.vibe` on `Main`.
 
 ```sh
 mvc work add bass                                   # writes Song.bass.vibe
 mvc -S Song.bass.vibe add track Bass --sound bass
-mvc -S Song.bass.vibe commit -m "Added a bass track"
+mvc -S Song.bass.vibe add clip Bass --name Line --notes "F1 0 2" "C2 2 2"
+mvc -S Song.bass.vibe commit -m "Added a bass line"
 mvc -S Song.bass.vibe pr create --title "Bass"
 
 mvc pr show 1
+mvc pr comment 1 --on "Bass/Line" -b "Does the second note fit the chords?"
+mvc export Listen.vibe --from bass
+# Open Listen.vibe in your studio and compare it with Song.vibe.
 mvc pr review 1 --approve
 mvc pr merge 1
 ```
@@ -141,8 +147,14 @@ completely or not at all, and a command that lost a race says so instead of
 overwriting. The [tests](tests/parallel.rs) have eight agents edit, commit and
 merge at the same moment.
 
-Requests are part of the history, so they need no server. To review on GitHub
-instead, see `mvc git --help`.
+An approval counts only for the reviewed checkpoint. If the source version changes,
+listen again before approving. After a merge, `mvc pr show 1 --json` gives the
+resulting checkpoint in the `merged` event's `result` field.
+
+Requests live in the shared store. `mvc clone` and `mvc bundle create` without
+a list of versions include the discussion. `mvc fetch`, `mvc bundle import`
+and `mvc git save` leave it out. `mvc git pr` works with separate GitHub pull
+requests.
 
 ## Speed
 
@@ -247,4 +259,5 @@ problem](SECURITY.md) in private.
 
 ## License
 
-[MIT](LICENSE)
+Anyone can implement MVC. The [MIT License](LICENSE) covers the code,
+specification, JSON Schemas and conformance files.

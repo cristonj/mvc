@@ -78,19 +78,27 @@ and version, so they never wait for each other.
 mvc work add bass                                 # Song.bass.vibe on a new version "bass"
 export MVC_SONG=/path/to/Song.bass.vibe           # for that agent
 mvc add track Bass --sound bass
-mvc commit -m "Added a bass track"
-mvc pr create --title "Bass" --body "Follows the kick in the verse"
+mvc add clip Bass --name Line --notes "F1 0 2" "C2 2 2"
+mvc commit -m "Added a bass line"
+mvc pr create --title "Bass" --body "Two notes under the opening chords"
 ```
 
-The lead then reviews and combines them, in any order:
+The lead runs these commands on the main copy. To listen in Vibe, open a
+separate export. Vibe treats a linked working copy as an independent project.
 
 ```sh
 mvc pr list --json
 mvc pr diff 1
+mvc export Listen.vibe --from bass
+mvc pr comment 1 --on Bass/Line -b "The second note fits the chord change"
 mvc pr review 1 --approve                         # or --request-changes --body "..."
 mvc pr merge 1
 mvc work remove bass --delete-branch
 ```
+
+Check that the source version still points to the checkpoint you heard before
+approving. If it changed, export and review the new version. To report what
+landed, use the `merged` event's `result` in `mvc pr show 1 --json`.
 
 Split work by track or by section. Two agents can edit the same clip, but only
 changes to different notes combine without a question.

@@ -33,6 +33,8 @@ jobs:
         run: |
           mkdir "$NAME"
           cp README.md LICENSE CHANGELOG.md "$NAME"
+          mkdir "$NAME/assets"
+          cp assets/logo.svg assets/logo-dark.svg "$NAME/assets/"
           cp target/${{ matrix.target }}/release/mvc* "$NAME" 2>/dev/null || true
           rm -f "$NAME"/*.d "$NAME"/*.pdb
           test -e "$NAME/mvc" -o -e "$NAME/mvc.exe"

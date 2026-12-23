@@ -13,6 +13,9 @@ examples and notes, is informative.
 The identifiers in the files begin with `vibe-` because they predate this
 standard. They are permanent and do not tie an implementation to Vibe.
 
+Anyone can implement MVC. This specification, the [JSON Schemas](schema) and
+the [conformance files](conformance) are covered by the [MIT License](LICENSE).
+
 ## 1. Model
 
 | Term | Meaning | Git analogue |
